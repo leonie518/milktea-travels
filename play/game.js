@@ -255,6 +255,34 @@ el('sound').onchange = () => {
   try { localStorage.setItem(soundKey,soundEnabled?'on':'off'); } catch {}
   if (!soundEnabled && ctx) ctx.suspend().catch(()=>{});
 };
+const bgm=el('bgm'), musicSwitch=el('music');
+const musicKey='milktea.music';
+bgm.volume=.32;
+musicSwitch.checked=true;
+try { musicSwitch.checked=localStorage.getItem(musicKey)!=='off'; } catch {}
+let musicActivated=false;
+function syncMusic(){
+  if(!musicSwitch.checked || document.hidden){
+    bgm.pause();
+  }else if(musicActivated && bgm.paused){
+    bgm.play().catch(()=>{}); // A later user gesture can unlock playback.
+  }
+}
+function activateMusic(event){
+  if(!event.isTrusted || event.target.closest?.('label')?.contains(musicSwitch))return;
+  musicActivated=true;
+  syncMusic();
+}
+document.addEventListener('click',activateMusic);
+document.addEventListener('keydown',activateMusic);
+musicSwitch.onchange=()=>{
+  musicActivated=true;
+  try { localStorage.setItem(musicKey,musicSwitch.checked?'on':'off'); } catch {}
+  syncMusic();
+};
+document.addEventListener('visibilitychange',syncMusic);
+window.addEventListener('pagehide',()=>bgm.pause());
+window.addEventListener('pageshow',syncMusic);
 function settingsPage(credits) {
   el('prefs').hidden=credits;
   el('credits').hidden=!credits;

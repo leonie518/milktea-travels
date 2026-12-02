@@ -166,7 +166,7 @@ button.tool{width:44px;height:44px;padding:0;border:0;background:none;box-shadow
 :is(#settings,#giftDialog) .clasp{position:absolute;top:5px;right:6px;width:44px;height:44px;border:0;box-shadow:none;padding:0;background:radial-gradient(circle,#593b2f 0 15px,#e7cba5 15px 16px,transparent 17px)}
 #settings h2{margin:0 0 14px}#prefs{display:grid;gap:14px}#prefs[hidden]{display:none}
 #prefs label{display:flex;align-items:center;justify-content:space-between;min-height:44px}
-#sound{width:40px;height:24px;accent-color:#925457;cursor:pointer}
+#sound,#music{width:40px;height:24px;accent-color:#925457;cursor:pointer}
 #capture{padding:12px;text-align:center;max-width:min(92vw,680px);width:fit-content;background:#fff7e7;color:#593b2f}
 #capture::backdrop{background:#493b385e;backdrop-filter:blur(2px)}
 #capture img{display:block;margin:auto;max-width:100%;max-height:67dvh;border:5px solid #fffbed;object-fit:contain;box-shadow:0 2px 6px #694a3b33}
