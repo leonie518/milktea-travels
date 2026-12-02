@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64">
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+    <g transform="translate(0)" stroke="#975455">
+      <path d="M6 21Q6 12 16 11L47 8Q56 8 57 17L59 44Q60 53 49 54L17 57Q8 57 7 48Z" fill="#f6aaa4"/>
+      <path d="M12 23Q12 17 18 16L46 13" stroke="#ffe3ce" fill="none"/>
+      <path d="M24 23Q24 19 28 21L43 30Q47 33 43 36L28 45Q24 47 24 43Z" fill="#fff6de"/>
+    </g>
+    <g transform="translate(64) rotate(-7 32 32)" stroke="#88594b">
+      <path d="M12 15Q12 10 18 10H52V53H18Q12 53 12 48Z" fill="#fff0cb"/>
+      <path d="M12 14Q12 9 18 9H51V47H19Q14 47 12 51Z" fill="#ce807b"/>
+      <path d="M19 11V45" fill="none"/><path d="M24 24v-6h7m7 20h7v-6" stroke="#ffe0ab" fill="none"/>
+    </g>
+    <g transform="translate(128)" stroke="#855a42"><rect x="9" y="11" width="46" height="42" rx="4" fill="#cf9667"/><path d="M13 50v6m38-6v6M13 16h38v16H13z" fill="#ac764f"/><rect x="14" y="35" width="36" height="12" rx="2" fill="#e9ba88"/><path d="M28 40q4 5 8 0" stroke="#ffdd86" fill="none"/></g><g transform="translate(192) rotate(-9 32 32)" stroke="#895f52">
+      <path d="M9 6h4q2 6 4 0h4q2 6 4 0h4q2 6 4 0h4q2 6 4 0h4q2 6 4 0h6v6q-6 2 -0 4v5q-6 2 0 4v5q-6 2 0 4v5q-6 2 0 4v5q-6 2 0 4v6h-6q-2 -6 -4 0h-4q-2 -6 -4 0h-4q-2 -6 -4 0h-4q-2 -6 -4 0h-4q-2 -6 -4 0H9v-6q6 -2 0 -4v-5q6 -2 0 -4v-5q6 -2 0 -4v-5q6 -2 0 -4v-5q6 -2 0 -4Z" fill="#fff1d4" stroke-width="1.8"/>
+      <rect x="15" y="13" width="34" height="38" rx="1.8" fill="#7898ba" stroke="#b48b76" stroke-width="1.4"/>
+      <g fill="#fff0ca" stroke="none"><ellipse cx="32" cy="36" rx="8" ry="6"/><circle cx="23" cy="30" r="3"/><circle cx="29" cy="25" r="3.3"/><circle cx="36" cy="25" r="3.3"/><circle cx="41" cy="31" r="3"/></g>
+    </g>
+    <g transform="translate(256)" stroke="#8b694a">
+      <path d="M17 9H47M17 55H47M20 12Q19 24 31 31Q19 39 20 52H44Q45 40 33 31Q45 22 44 12Z" fill="#fff0d3"/>
+      <path d="M24 19H40L32 27ZM24 48L32 39L40 48Z" fill="#e9a777" stroke="none"/>
+    </g>
+  </g>
+</svg>
+

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奶茶的异世界旅行</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4eee1;color:#463e38;font:16px/1.65 var(--round)}main{min-height:100svh;display:flex;justify-content:center;align-items:center;gap:clamp(24px,6vw,90px);padding:16px}aside{width:min(30vw,320px)}h1{font:600 clamp(28px,3vw,46px)/1.25 var(--round);margin:.3em 0}h2{font-size:21px;margin:.6em 0}small{color:#78563f;letter-spacing:.13em}hr{border:0;border-top:1px solid #cfc2ad;margin:24px 0}button{cursor:pointer;font:inherit;color:inherit;border:1px solid #a9957f;background:#fffaf0;border-radius:10px;padding:8px 16px}button:focus-visible{outline:3px solid #306b87;outline-offset:2px}button:disabled{opacity:.65;cursor:default}.scene{position:relative;width:min(54vh,52vw);aspect-ratio:941/1671;overflow:hidden;border-radius:10px;box-shadow:0 14px 48px #56472f30}.room,.cover{position:absolute;inset:0;width:100%;height:100%}.cover{clip-path:inset(12% 24% 76% 58%);mask-image:linear-gradient(#000,#000)}.spot{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;background:transparent;border:0;display:grid;place-items:center}.spot span{border:2px solid white;background:#976440bb;border-radius:100%;color:white;font-weight:bold;width:26px;height:26px;line-height:21px;box-shadow:0 0 0 4px #fff7}.actions{display:flex;gap:8px;flex-wrap:wrap}#action,#place{background:#49634e;color:white;border-color:#49634e}[hidden]{display:none!important}dialog{border:0;border-radius:15px;padding:16px;background:#faf5e9;color:inherit;width:min(570px,94vw);max-height:94svh;overflow:auto}dialog::backdrop{background:#26231fd4}.card{aspect-ratio:4/3;background:center/cover url(assets/photo.png);border:6px solid #fff9e9;box-shadow:0 3px 10px #402e2326;display:grid;align-content:center;padding:5%;margin-bottom:16px}.card.back{background-image:url(assets/paper.png)}.card p{margin:.24em 0;font:500 clamp(14px,3.5vw,22px)/1.45 var(--round)}.gift{display:block;height:min(25vh,175px);margin:auto}.status{min-height:3.3em}#caption{min-height:1.6em}
+@media(max-width:680px){main{flex-direction:column-reverse;gap:10px;padding:8px}.scene{width:min(95vw,37svh)}aside{width:min(95vw,460px)}h1{font-size:24px;display:inline;margin-right:12px}aside>small{display:block}hr{margin:7px 0}h2{display:inline;font-size:17px}.status{margin:3px 0 8px;min-height:0}.actions button{padding:5px 12px}#caption:empty{display:none}}
+</style><link rel="stylesheet" href="journal.css">
+<main aria-label="奶茶的异世界旅行">
+<div class="scene"><img class="room" id="room" alt="奶茶的小屋"><button id="bag" aria-label="送奶茶出发" title="送奶茶出发"><svg viewBox="580 1040 85 204" aria-hidden="true"><path d="M624 1060 L594 1164 M631 1060 L643 1136 M596 1167 Q591 1156 612 1154 L637 1157 L643 1134 Q652 1129 657 1135 L651 1158 Q665 1164 661 1179 L655 1226 Q629 1245 598 1226 L590 1178Z"/></svg></button><button class="spot" id="spot" hidden><span>✦</span></button><img id="awayFish" hidden src="assets/fish.png" alt=""><button class="spot souvenir-spot" id="fishSpot" aria-label="听听窗台上的瓷鱼" hidden><span aria-hidden="true">♪</span></button><img id="windowBell" src="assets/bell-window-hanging.png" alt="" hidden><button class="spot souvenir-spot" id="bellSpot" aria-label="听听窗边的陶风铃" hidden><span aria-hidden="true">♪</span></button><div id="domeArt" hidden aria-hidden="true"><canvas id="domeFrame" width="215" height="170"></canvas><img id="domeQuiet" hidden src="../Game/灯种温室/灯种玻璃罩-安静-定稿.png" alt=""><img hidden id="domeLit" src="../Game/灯种温室/灯种玻璃罩-点亮-定稿.png" alt=""></div><button class="spot souvenir-spot" id="domeSpot" aria-label="点亮书架上的灯种玻璃罩" hidden><span aria-hidden="true"></span></button><div class="tools"><button class="tool gear" id="settingsOpen" aria-label="设置" title="设置"><i aria-hidden="true"></i></button><button class="tool camera" type="button" aria-label="拍照" title="拍照"><i aria-hidden="true"></i></button></div><button id="energy" class="energy" aria-haspopup="dialog" aria-label="旅行体力"><svg class="bolt" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2.8Q19 2 20.3 3.1L18 12.6L26.2 12Q28.4 12 27 14.1L12.7 29Q11.3 30.3 10.6 28.7L13.2 18.4L5.6 19Q3.8 19 4.8 16.9Z" fill="#ffca50" stroke="#805030" stroke-width="2" stroke-linejoin="round"/><path d="m8.2 15.8 8.1-9.5" stroke="#fff0a6" stroke-width="2.1" stroke-linecap="round"/></svg><b id="energyCount">6/6</b></button><button id="roomHint" class="room-hint" aria-live="polite" hidden></button><nav class="dock" aria-label="小屋入口"><button id="action" aria-label="出发"><i class="glyph" aria-hidden="true"></i><span id="countdown" hidden></span></button><button id="library" aria-label="旅行相册" title="旅行相册"><i class="glyph bookIcon" aria-hidden="true"></i></button><button id="cabinet" aria-label="纪念品柜" title="纪念品柜"><i class="glyph cabinetIcon" aria-hidden="true"></i></button></nav></div></main>
+<dialog id="book" aria-label="旅行相册" class="object-view">
+  <button class="tool camera" type="button" aria-label="拍照" title="拍照"><i aria-hidden="true"></i></button><button class="clasp" id="shutBook" aria-label="合上相册" title="合上相册"></button>
+  <div class="object-art"><img class="base" src="assets/open-book.png" alt="摊开的双页相册，左右各有两个照片位">
+    <span id="emptyAlbumNote">给奶茶的第一张<br>旅行照留个位置。</span>
+    <button class="mounted" id="firstPhoto" hidden aria-label="放大双月湾照片"><img src="assets/photo.png" alt=""><span>双月湾</span></button><button class="mounted" id="secondPhoto" hidden aria-label="放大雨铃花巷照片"><img src="assets/rain.png" alt=""><span>雨铃花巷</span></button>
+    <button class="mounted" id="thirdPhoto" hidden aria-label="放大灯种温室照片"><img data-asset="seed-start" src="../Game/灯种温室/灯种将亮时-v2.png" alt=""><span>灯种温室</span></button>
+  </div>
+</dialog>
+<dialog id="shelf" aria-label="纪念品陈列架" class="object-view">
+  <button class="tool camera" type="button" aria-label="拍照" title="拍照"><i aria-hidden="true"></i></button><button class="clasp" id="shutShelf" aria-label="关上纪念品柜" title="关上纪念品柜"></button>
+  <div class="object-art"><img class="base" src="assets/wood-shelf.png" alt="两层四格木架">
+    <button class="shelved" id="firstGift" hidden aria-label="查看蓝瓷鱼"><img src="assets/fish.png" alt=""><span>蓝瓷鱼</span></button><button class="shelved" id="secondGift" hidden aria-label="查看花瓣陶风铃"><img src="assets/bell.png" alt=""><span>花瓣陶风铃</span></button>
+    <button class="shelved" id="thirdGift" hidden aria-label="查看灯种玻璃罩"><img data-asset="seed-glass" src="../Game/灯种温室/灯种玻璃罩-安静-定稿.png" alt=""><span>灯种玻璃罩</span></button>
+  </div>
+</dialog>
+<dialog id="album" aria-label="双月湾旅行照" class="object-view">
+  <button class="tool camera" type="button" aria-label="拍照" title="拍照"><i aria-hidden="true"></i></button><button class="clasp" id="closeAlbum" aria-label="收起照片" title="收起照片"></button>
+  <div class="print" id="card">
+    <img class="print-image" src="assets/background.png" alt="双月湾的贝壳摊"><img class="hanging left-shell" src="assets/左侧扇贝.png" alt=""><img class="hanging right-shell" src="assets/右侧扇贝.png" alt="">
+    <img id="eaves" src="assets/rain-eaves.png" alt=""><img id="swingBell" src="assets/rain-swing.png" alt=""><img id="rainCheek" src="assets/rain-cheek.png" alt=""><i id="risingDrop" aria-hidden="true"></i><i id="noseGlint" aria-hidden="true"></i><button id="rainPaw" aria-label="轻碰鼻尖旁的水滴"></button><button id="rainBellHit" aria-label="碰响花瓣陶风铃"></button><canvas id="seedFrame" width="1448" height="1086" hidden aria-hidden="true"></canvas><button id="seedHit" aria-label="轻碰爪边的灯种"></button><button id="turn" aria-label="翻看奶茶的手记"></button>
+    <button class="shell-hit" id="shell" aria-label="碰响左边的贝壳"></button><button class="shell-hit" id="rightShell" aria-label="碰响右边的贝壳"></button>
+    <span id="echo" aria-live="polite"></span>
+    <div id="note" hidden><p>拍照时，我的爪尖碰响了两片贝壳。<br>叮，叮。</p><p>第二轮月亮升起来，港口静了整整一分钟。</p><p>只有摊上的瓷鱼还在响。</p><p>我凑近那条缺了尾尖的，又听见了刚才那两声。</p></div>
+  </div>
+  <button id="giftButton" hidden>拆开纪念品</button>
+</dialog><dialog id="giftDialog" aria-label="双月湾的蓝瓷鱼"><button class="clasp" id="giftClose" aria-label="返回纪念品柜"></button><img class="gift" src="assets/fish.png" alt="尾尖缺了一角的蓝瓷鱼"><h2>双月湾的蓝瓷鱼</h2><p id="giftCopy">尾尖缺了一小块。轻轻一碰，又听见港口的那两声。</p><button id="place">摆到窗台</button> <button id="keep">先收好</button></dialog>
+<dialog id="drawer" aria-labelledby="drawerTitle"><h2 id="drawerTitle"></h2><p id="drawerText"></p><div class="actions"><button id="confirmTrip" hidden>出发</button><button id="drawerClose">回小屋</button></div></dialog><dialog id="settings" aria-labelledby="settingsTitle"><button class="clasp" id="settingsClose" aria-label="关闭设置" title="关闭设置"></button>
+<h2 id="settingsTitle">设置</h2>
+<div id="prefs"><label>音效 <input type="checkbox" id="sound" role="switch"></label><button id="creditsOpen">故事与制作</button></div>
+<div id="credits" hidden><p>点旅行包送奶茶出门。回来后翻开相册，轻碰贝壳，再翻到背面读手记。拆开纪念品，把喜欢的收藏摆上窗台。</p><p>创作者负责玩法构思、世界设定与美术定稿；AI 协助绘制场景、开发交互与测试。</p><button id="replayIntro">重读序章</button> <button id="prefsBack">返回设置</button></div></dialog>
+<dialog id="capture" aria-label="拍照预览"><img id="snapshot" alt="本次拍摄的照片" hidden><p id="captureInfo" role="status"></p><div class="actions"><a id="download" hidden>保存图片</a><button id="captureBack">返回</button></div></dialog><dialog id="intro" aria-label="开场序章">
+<div class="intro-page"><button id="introSkip">跳过</button>
+<div class="comic" data-panel="1"><img src="assets/prologue.png" alt="奶茶把爪子搭在手心，几粒蓝沙落下。"><i class="veil right" aria-hidden="true"></i><i class="veil lower" aria-hidden="true"></i><span class="surf-word" hidden>沙——</span></div>
+<div class="intro-strip"><p id="narration" aria-live="polite"></p><div><small id="folio"></small><button id="introNext" autofocus aria-describedby="narration">继续</button></div></div></div></dialog><script src="greenhouse.js"></script><script src="game.js"></script><script src="camera.js"></script><script src="prologue.js"></script></html>
+
+
+
+
+
+
+
+
+
+
+
+
